@@ -1,18 +1,21 @@
 # Grok Build 怎么用？2026 xAI 终端编码 Agent 完整使用教程（安装 / 登录 / 实战 / FAQ）
 
+> 📌 **最后更新：2026 年 11 月 27 日** ｜ 订阅档位与付款方式已按 11 月口径更新；CLI 安装、命令与实战章节保持不变，以官方实时文档为准。
+
 > 想用 xAI（马斯克旗下）出的 **Grok Build** 在终端里写代码、改 Bug、跑测试，但不知道怎么装、怎么登录、怎么让它安全地改你的项目？这个仓库把 **Grok Build** 的安装、鉴权、核心命令、三种模式、实战工作流和常见问题一次讲清。
 >
 > **关键词**：Grok Build、Grok Build 教程、Grok Build 怎么用、xAI Grok Build、Grok 编码 Agent、Grok CLI、Grok 写代码、Grok 编程、SuperGrok Build、Grok Build 开源、Grok Build 手机版、grok build 使用教程。
 
-## 最近更新（截至 2026-08-25）
+## 最近更新（截至 2026-11-27）
 
 | 时间 | 变化 | 对你的影响 |
 |------|------|-----------|
 | 2026-07-14 | **Grok Build 正式开源**，源码公开在 GitHub `xai-org/grok-build`（Rust、Apache-2.0） | 可自行审计代码、fork 自用，不必只信安装脚本 |
 | 2026-08-07 | CLI **1.0.0 正式版**发布（不再只是 early beta） | 稳定性、错误恢复、Markdown 渲染改善 |
-| 2026-08-12 | **Grok 4.6** 发布并接入 Grok Build | 默认模型升级为当前旗舰 |
+| 2026-08-12 | 当时旗舰模型接入 Grok Build | 默认模型随官方更新调整 |
 | 2026-08-15 | CLI 更新至 **1.0.5** | 建议保持版本更新 |
-| 2026-08-19/20 | **Build 放开给全体 SuperGrok 与 X Premium**，上线 grok.com / iOS / Android（原为 Heavy 限定） | 不装终端也能用「一句话建站」，手机可用 |
+| 2026-08-19/20 | **Build 放开给全体当时会员档与 X Premium**，上线 grok.com / iOS / Android | 不装终端也能用「一句话建站」，手机可用 |
+| 2026-10 | 官方订阅改为 **The X Subscription 四档**（Plus / Premium / Super / Ultra），结账页陆续开放支付宝／银联 | 订阅名与价格口径已变，见下方「订阅要求与价格」 |
 
 > 版本与可用性变动很快，本页事实以官方公告（x.ai/news）与实时文档为准。
 
@@ -20,13 +23,13 @@
 
 **Grok Build** 是 xAI 推出的官方**终端编码 Agent（coding agent）**与命令行工具（CLI）。它不是「问一句答一句」的代码补全插件，而是能**读整个代码仓库、规划任务、改多文件、跑终端命令、看测试结果**的开发工作流助手。你用自然语言描述需求，它在终端里帮你规划、编辑、执行和验证。
 
-可用性：**Grok Build CLI 已于 2026-08-07 发布 1.0.0 正式版**（此前为 early beta），面向 **SuperGrok 与 X Premium 订阅用户**开放；免费档官方未宣布开放。
+可用性：**Grok Build CLI 已于 2026-08-07 发布 1.0.0 正式版**（此前为 early beta），面向 **The X Subscription 与 X Premium 订阅用户**开放；免费档官方未宣布开放。订阅档名与价格见下方专节。
 
 另一个重要事实：**Grok Build 是开源的。** 源码公开在 GitHub `xai-org/grok-build`，用 **Rust** 编写、**Apache-2.0** 许可，社区已累积约 **2.6 万 star / 4.9 千 fork**（2026-08 数据）。这意味着你可以自己读代码、审计它到底会对你的项目做什么，而不是盲信一条安装脚本——对企业和注重安全的开发者是关键加分项。
 
 > 注意：官方仓库描述现已使用 **SpaceXAI** 这一名称（原 xAI），产品域名仍为 `x.ai`。本文沿用大众更熟悉的「xAI」表述。
 
-一句话类比：**Grok 4.6 是大脑，Grok Build 是能完成开发任务的工作台，`grok` 命令是从终端进入这个工作台的入口。**
+一句话类比：**当前 Grok 模型是大脑，Grok Build 是能完成开发任务的工作台，`grok` 命令是从终端进入这个工作台的入口。**
 
 ## Grok Build CLI 和 Build 模式（网页 / 手机）有什么区别
 
@@ -38,7 +41,7 @@
 | 做什么 | 读仓库、改代码、跑测试、做工程任务 | 一句话生成网站 / App / 游戏 / 仪表盘并发布 |
 | 跑在哪 | **你自己的电脑**（本地文件与命令） | xAI 云端 |
 | 面向人群 | 开发者、工程自动化、CI | 想快速做出可分享成品的人 |
-| 订阅要求 | SuperGrok / X Premium | **所有 SuperGrok 与 X Premium**（2026-08-20 起放开，此前 Heavy 限定） |
+| 订阅要求 | The X Subscription / X Premium | **现行会员档与 X Premium**（2026-08-20 起放开） |
 | 产物去向 | 直接改你的 Git 仓库 | 发布到 `grok.me` 域名或你自有域名，可导出源码 / GitHub |
 | 典型入口 | `grok`、`grok -p "..."` | grok.com 或 App 里切到 Build |
 
@@ -48,18 +51,21 @@ Build 模式（网页 / 手机）在 2026-08 放开后还支持：子代理、�
 
 ## 订阅要求与价格
 
-要用 Grok Build，需要一个可用的 **SuperGrok 或 X Premium** 订阅（或用 xAI API Key 走开发者额度）。
+要用 Grok Build，需要一个可用的 **The X Subscription 或 X Premium** 订阅（或用 xAI API Key 走开发者额度）。
 
-| 档位 | 官方价 | Grok Build 可用性 |
-|------|--------|-------------------|
-| **SuperGrok（标准）** | 30 美元/月（约 300 美元/年） | 可用，完整 Grok 4.6 能力 |
-| SuperGrok Heavy | 300 美元/月 | 可用，额度最高 + 多智能体并行 |
-| X Premium（含 Premium+，附带） | 随 X 平台定价 | 可用，额度低于独立 SuperGrok |
-| 免费版 | 免费 | 官方未开放 Grok Build |
+| 档位 | 月付（美元） | 年付（美元） | 共享用量 | Grok Bot |
+|------|--------------|--------------|----------|----------|
+| Plus | 8 | 80 | 基础量 | 不含 |
+| **Premium** | 30 | 300 | 4 倍基础量 | 含 |
+| Super | 100 | 1000 | 15 倍基础量 | 含 |
+| Ultra | 200 | 2000 | 50 倍基础量 | 含 |
+| 免费版 | 免费 | 免费 | — | 官方未开放 Grok Build |
 
-> 额度说明：2026-06 起付费档改为**每周用量池**（多个 Grok 产品共享），不再按天重置；额度用尽可另行购买增量。CLI 与 Build 模式都吃这个池子。
+> 用量倍数以 **Plus 为基准**，按算力动态计算、每周刷新并有周上限，**不是固定任务数或不限量**。Grok、Grok Bot 与 Cursor 中的 Grok 模型共用一个额度池；在 Cursor 里调用第三方模型、以及 Grok API 均单独计费。CLI 与 Build 模式都吃这个池子，各档可见型号与功能以账号内实际显示为准。
 
-> 国内用户想用人民币开通 SuperGrok，可走正规代充：SuperGrok 约 **¥218/月**、Heavy 约 **¥2180/月**，与官网等值（按汇率折算），优势在免国际卡、人民币直付、几分钟到账。实时价与开通方式见 [Grok 代充官网](https://grokvip.top)。
+> **老用户说明**：原 SuperGrok / Heavy 档保留原价，且切换到新套餐后**不可撤销**，换档前先核对原有额度与权益。存量档的人民币参考价约 **¥218/月**、**¥2180/月**；现行四档不写死人民币价，档位与实时价见 [Grok 代充官网](https://grokvip.top) 下单页。
+
+> **国内付款**：2026 年 10 月底起官方结账页陆续开放支付宝／银联，账单国家选 China 后若出现 Alipay 即可直付；覆盖是灰度，以自己页面显示为准，也可走人民币代充。订阅默认自动续费，取消须至少提前 24 小时。
 
 ## 安装 Grok Build
 
@@ -208,10 +214,10 @@ Show a concise summary of changed files and remaining risks.
 ## 常见问题 FAQ
 
 **Q：Grok Build 免费吗？**
-不免费。它需要有效的 SuperGrok / X Premium+ 订阅，或用 xAI API Key 走开发者额度；免费版不可用 Grok Build。
+不免费。它需要有效的 The X Subscription / X Premium 订阅，或用 xAI API Key 走开发者额度；免费版不可用 Grok Build。
 
 **Q：Grok Build 和 Build 模式是一个东西吗？**
-同一品牌下的两种形态。Grok Build **CLI** 是终端编码 Agent（需安装，改你本地仓库，面向开发者）；**Build 模式**在 grok.com / iOS / Android 里，免安装、对话式建站，发布后给 `grok.me` 域名。2026-08-20 起 Build 模式已对所有 SuperGrok 与 X Premium 开放，不再限 Heavy。详见上文对比表。
+同一品牌下的两种形态。Grok Build **CLI** 是终端编码 Agent（需安装，改你本地仓库，面向开发者）；**Build 模式**在 grok.com / iOS / Android 里，免安装、对话式建站，发布后给 `grok.me` 域名。2026-08-20 起 Build 模式已对当时全体会员档与 X Premium 开放。现行订阅档名见上方「订阅要求与价格」。详见上文对比表。
 
 **Q：Grok Build 开源吗？源码在哪？**
 开源。仓库为 GitHub `xai-org/grok-build`，Rust 编写、Apache-2.0 许可，2026-07-14 起公开。可以读、可以 fork 自用；但它是内部仓库的定期导出，官方**不接受外部 PR**，所以「开源」指许可与可读性，不等于开放共建。
@@ -229,7 +235,7 @@ CLI 已进入 **1.0.x 正式版**（1.0.0 于 2026-08-07 发布，1.0.5 于 08-1
 用 `grok login --device-auth` 走设备码登录，或设置 `XAI_API_KEY` 环境变量用 API Key 鉴权。
 
 **Q：默认模型是哪个？能换吗？**
-当前默认模型已升级为 xAI 旗舰 **Grok 4.6**；可用 `grok models` 查看、在 `~/.grok/config.toml` 或会话内 `/model` 切换。模型名随官方更新调整，以实时文档为准。更多见 [Grok 4.6 发布说明](https://grokvip.top/guides/grok-4-6-release-2026/)。
+默认模型随官方更新调整，可用 `grok models` 查看、在 `~/.grok/config.toml` 或会话内 `/model` 切换；**不要写死版本号**，以实时文档与命令输出为准。更多见 [Grok 版本与模型说明](https://grokvip.top/guides/grok-4-6-release-2026/)。
 
 **Q：它改错代码怎么办？**
 默认会在操作前请求确认；生产项目建议先用 Ask/Plan 模式建立上下文，再逐条批准。所有改动以 diff 展示，可结合 `git diff` 与测试审查，关键改动自己再跑一次完整测试。
@@ -244,7 +250,7 @@ Grok Build 把 MCP 当作一等公民，原生支持终端闭环（读仓库→�
 
 延伸阅读：
 - [Grok 代充官网](https://grokvip.top) · [Grok Build 中文教程](https://grokvip.top/guides/grok-build-tutorial-2026/) · [Grok 写代码教程](https://grokvip.top/guides/grok-coding-tutorial-2026/)
-- [SuperGrok 会员价格](https://grokvip.top/guides/grok-daichong-price-2026/) · [SuperGrok 和 Heavy 区别](https://grokvip.top/guides/grok-supergrok-vs-heavy-2026/) · [Grok 国内怎么用](https://grokvip.top/guides/grok-in-china-2026/)
+- [现行四档价格](https://grokvip.top/guides/grok-daichong-price-2026/) · [新旧档位区别](https://grokvip.top/guides/grok-supergrok-vs-heavy-2026/) · [Grok 国内怎么用](https://grokvip.top/guides/grok-in-china-2026/)
 - [Grok API 国内调用](https://grokvip.top/guides/grok-api-china-2026/) · [Grok 代充安全吗](https://grokvip.top/guides/grok-daichong-safe-2026/) · [Grok 国内充值总攻略](https://grokvip.top/guides/grok-recharge-china-guide-2026/)
 
-> ⚠️ **免责声明**：本文为个人经验整理，非 xAI 官方指南。内容核对于 2026-08-25；Grok Build 迭代很快，命令、模型名、版本号、订阅要求与可用性随官方更新调整，请以 xAI 实时文档（x.ai/build）与官方公告（x.ai/news）为准。代充服务处于相关平台服务条款（ToS）的灰区，存在账号风控可能，使用前请自行评估风险。价格随渠道波动，以实际下单页为准。请遵守所在地法律法规。
+> ⚠️ **免责声明**：本文为个人经验整理，非 xAI 官方指南，本站为非官方第三方服务。内容核对于 2026-11-27；Grok Build 迭代很快，命令、模型名、版本号、订阅要求与可用性随官方更新调整，请以 xAI 实时文档（x.ai/build）与官方公告（x.ai/news）为准。代充服务处于相关平台服务条款（ToS）的灰区，存在账号风控可能，使用前请自行评估风险。价格随渠道波动，以实际下单页为准。请遵守所在地法律法规。
